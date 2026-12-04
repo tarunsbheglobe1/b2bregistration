@@ -693,6 +693,9 @@
   .b2b-reg .b-right-inner .gal-video{margin-top:0;margin-bottom:12px;aspect-ratio:16/8.4}
   .b2b-reg .b-right-inner .gal-th:first-child,.b2b-reg .b-right-inner .gal-th:not(:first-child){aspect-ratio:16/12;height:auto}
 }@media (min-width:992px) and (max-height:860px){.b2b-reg .nw-eyebrow{display:none}.b2b-reg .nw-prop{margin-top:8px}.b2b-reg .nw-prop .pn,.b2b-reg .nw-prop .pc{padding:6px 12px}}
+.b2b-reg .b-activate .b-cta{background:linear-gradient(135deg,#f08a1c,#f5a640);box-shadow:0 6px 16px rgba(240,138,28,.32)}
+.b2b-reg .b-activate .b-cta:hover:not(:disabled){box-shadow:0 10px 24px rgba(240,138,28,.4)}
+.b2b-reg .b-modal .b-cta{background:linear-gradient(135deg,#f08a1c,#f5a640);box-shadow:0 6px 16px rgba(240,138,28,.32)}
 </style>
 </head>
 <body class="m-0">
@@ -1041,7 +1044,7 @@ const CITY_NAME=(qsl.city||qsl.hotelcity||'').trim().slice(0,40);
   if(HOTEL_NAME){ document.title=HOTEL_NAME+' | Join B2BStays'; }
   else{ $('#nw-prop').style.display='none'; $('#m-prop').style.display='none'; }
 }
-if(PLANS[qs.get('plan')]) selectPlan(qs.get('plan'));
+selectPlan(PLANS[qs.get('plan')]?qs.get('plan'):'commissionable');   // 15% Commissionable selected by default
 /* ---------------- Preview: Agent Portal with dummy data ---------------- */
 const HOTELS=[
  {n:'The Grandview Hotel',c:'New Delhi',s:5,r:4.6,rt:4,ci:'14:00',co:'12:00',p:8500,a:['Restaurant','Pool','Spa','Wi-Fi'],m:'comm',g:['#2f5bd8','#7eaaf5']},
